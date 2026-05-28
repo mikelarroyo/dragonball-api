@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const Episode = require('../models/episodes.model');
+const Character = require('../models/character.model');
 
 const getAllEpisodes = async (req, res) => {
     try {
@@ -30,8 +31,23 @@ const getEpisodeById = async (req, res) => {
     }
 };
 
+const validarPersonajes = async (personajes) => {
+    for (const id of personajes) {
+        const personaje = await Character.findById(id);
+        if (!personaje) {
+            return `El personaje con ID ${id} no existe`;
+        }
+    }
+    return null;
+};
+
 const createEpisode = async (req, res) => {
     try {
+        const { characters } = req.body;
+        if (characters && characters.length > 0) {
+            const error = await validarPersonajes(characters);
+            if (error) return res.status(400).json({ error });
+        }
         const episode = await Episode.create(req.body);
         res.status(201).json(episode);
     } catch (error) {
@@ -44,6 +60,11 @@ const updateEpisode = async (req, res) => {
         const { id } = req.params;
         if (!mongoose.Types.ObjectId.isValid(id)) {
             return res.status(400).json({ error: 'ID inválido' });
+        }
+        const { characters } = req.body;
+        if (characters && characters.length > 0) {
+            const error = await validarPersonajes(characters);
+            if (error) return res.status(400).json({ error });
         }
         const updated = await Episode.findByIdAndUpdate(id, req.body, { returnDocument: 'after' });
         if (!updated) return res.status(404).json({ error: 'Episodio no encontrado' });

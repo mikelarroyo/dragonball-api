@@ -164,3 +164,30 @@ GET https://dragonball-api-production.up.railway.app/api/characters
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNmExMDNjNmVhMTkyNDcyZDg4NWUzMGMzIiwiaWF0IjoxNzc5ODc3ODM4LCJleHAiOjE3ODI0Njk4Mzh9.RrQUOsmPM4FXVS6F4N0qENSUmGVAY_xy73mp84y1-jE
 
 
+### POST character RAILWAY
+POST https://dragonball-api-production.up.railway.app/api/characters
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNmExMDNjNmVhMTkyNDcyZDg4NWUzMGMzIiwiaWF0IjoxNzc5ODc3ODM4LCJleHAiOjE3ODI0Njk4Mzh9.RrQUOsmPM4FXVS6F4N0qENSUmGVAY_xy73mp84y1-jE
+
+{
+  "name": "Freezer",
+  "age": 70,
+  "species": "alienígena",
+  "role": "villano",
+  "firstAppearance": "S02E01"
+}
+### DELETE character RAILWAY
+DELETE https://dragonball-api-production.up.railway.app/api/characters/6a17e60eb75312f2efac8b28
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNmExMDNjNmVhMTkyNDcyZDg4NWUzMGMzIiwiaWF0IjoxNzc5ODc3ODM4LCJleHAiOjE3ODI0Njk4Mzh9.RrQUOsmPM4FXVS6F4N0qENSUmGVAY_xy73mp84y1-jE
+
+### POST episode con personaje que NO existe RAILWAY
+POST https://dragonball-api-production.up.railway.app/api/episodes
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNmExMDNjNmVhMTkyNDcyZDg4NWUzMGMzIiwiaWF0IjoxNzc5ODc3ODM4LCJleHAiOjE3ODI0Njk4Mzh9.RrQUOsmPM4FXVS6F4N0qENSUmGVAY_xy73mp84y1-jE
+
+{
+  "code": "S01E99",
+  "title": "Episodio de prueba",
+  "year": 2024,
+  "characters": ["000000000000000000000000"]
+}

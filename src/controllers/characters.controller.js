@@ -9,7 +9,7 @@ const getAllCharacters = async (req, res) => {
 
         const total = await Character.countDocuments();
         const characters = await Character.find().skip(skip).limit(limit);
-
+        
         res.status(200).json({ total, page, limit, characters });
     } catch (error) {
         res.status(500).json({ error: error.message });
